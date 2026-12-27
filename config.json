@@ -1,6 +1,6 @@
 {
   "global": {
-    "lastUpdate": "2026-12-08"
+    "lastUpdate": "2026-12-28"
   },
   "projects": [
     {
@@ -45,6 +45,7 @@
     {
       "title": "EMBEDDED & IOT",
       "projects": [
+        {"name": "iPixel-Gateway","description": "Wi-Fi a BLE brána pro LED displeje iPixel Color, postavená na ESP32.","state": {"url": "https://github.com/ondrahladik/iPixel-Gateway","label": "OPENSOURCE","iconClass": "devicon-github-original"},"technologies": [{"className": "devicon-arduino-plain-wordmark colored"},{"className": "devicon-cplusplus-plain-wordmark colored"}],"since": 2026,"type": "embedded","active": true},
         {"name": "TankONO-Display","description": "LCD displej s ESP8266 zobrazuje aktuální ceny paliv z ceníku Tank ONO.","state": {"url": "https://github.com/ondrahladik/TankONO-Display","label": "OPENSOURCE","iconClass": "devicon-github-original"},"technologies": [{"className": "devicon-arduino-plain-wordmark colored"}],"since": 2026,"type": "embedded","active": true},
         {"name": "OpenTag-Gateway","description": "Wi-Fi brána propojuje cenovky OpenTag se serverem a zajišťuje přenos dat.","state": {"url": "https://github.com/ondrahladik/OpenTag-Gateway","label": "OPENSOURCE","iconClass": "devicon-github-original"},"technologies": [{"className": "devicon-arduino-plain-wordmark colored"}],"since": 2026,"type": "embedded","active": true},
         {"name": "OpenTag-nRF52811","description": "Firmware cenovek OpenTag pro nRF52811 přijímá data z brány a zobrazuje obsah.","state": {"url": "https://github.com/ondrahladik/OpenTag-nRF52811","label": "OPENSOURCE","iconClass": "devicon-github-original"},"technologies": [{"className": "devicon-c-plain-wordmark colored"},{"className": "devicon-cplusplus-plain-wordmark colored"}],"since": 2026,"type": "embedded","active": true},
