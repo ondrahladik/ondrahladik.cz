@@ -1,5 +1,6 @@
 RewriteEngine On
 
+ErrorDocument 404 /404.html
 DirectoryIndex projects.html
 
 RewriteRule ^projects$ projects.html [L]
