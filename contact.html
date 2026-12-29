@@ -93,7 +93,7 @@
 
   <main class="flex-grow max-w-4xl mx-auto px-6 py-16 w-full">
 
-    <div class="mb-12">
+    <div class="page-intro mb-12">
       <h1 class="text-4xl font-bold mb-3 title-gradient">Kontaktní informace</h1>
       <p class="text-slate-400 text-base">Neváhejte mě kontaktovat pro spolupráci nebo dotazy</p>
     </div>
@@ -141,7 +141,86 @@
 
     </div>
 
-    <div>
+    <section class="payment-section mb-12" aria-labelledby="payment-title">
+      <h2 id="payment-title" class="text-2xl font-bold mb-6 title-gradient">Platební údaje</h2>
+
+      <div class="payment-grid payment-overview-grid">
+        <article class="payment-card">
+          <div class="payment-card-header">
+            <span class="payment-icon" aria-hidden="true"><i class="bi bi-bank"></i></span>
+            <h3>Bankovní převod</h3>
+          </div>
+          <dl class="payment-list">
+            <div>
+              <dt>mBank</dt>
+              <dd class="payment-value">
+                <span id="payment-account-mbank">670100-2214126011/6210</span>
+                <button class="payment-copy-button" type="button" data-copy-target="payment-account-mbank"
+                  aria-label="Zkopírovat účet mBank" title="Zkopírovat">
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span class="sr-only" aria-live="polite"></span>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Česká spořitelna</dt>
+              <dd class="payment-value">
+                <span id="payment-account-cs">4326203033/0800</span>
+                <button class="payment-copy-button" type="button" data-copy-target="payment-account-cs"
+                  aria-label="Zkopírovat účet České spořitelny" title="Zkopírovat">
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span class="sr-only" aria-live="polite"></span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="payment-card">
+          <div class="payment-card-header">
+            <span class="payment-icon" aria-hidden="true"><i class="bi bi-currency-bitcoin"></i></span>
+            <h3>Kryptoměny</h3>
+          </div>
+          <dl class="payment-list">
+            <div>
+              <dt>Bitcoin <span>BTC</span></dt>
+              <dd class="payment-value">
+                <span id="payment-wallet-btc">bc1qlxxwgp2cpk27wsq5f6r06ss4tttmlxpm7y5lqe</span>
+                <button class="payment-copy-button" type="button" data-copy-target="payment-wallet-btc"
+                  aria-label="Zkopírovat Bitcoin adresu" title="Zkopírovat">
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span class="sr-only" aria-live="polite"></span>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt title="Síť: Ethereum">Ethereum <span>ETH</span></dt>
+              <dd class="payment-value">
+                <span id="payment-wallet-eth">0xefD7dD71d13410aa77aD7454167edF46D3889A7C</span>
+                <button class="payment-copy-button" type="button" data-copy-target="payment-wallet-eth"
+                  aria-label="Zkopírovat Ethereum adresu" title="Zkopírovat">
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span class="sr-only" aria-live="polite"></span>
+                </button>
+              </dd>
+            </div>
+            <div>
+              <dt>Litecoin <span>LTC</span></dt>
+              <dd class="payment-value">
+                <span id="payment-wallet-ltc">ltc1qaztzn999fm4f7c0k8w6y5vt8yngfnmaj0tzjrm</span>
+                <button class="payment-copy-button" type="button" data-copy-target="payment-wallet-ltc"
+                  aria-label="Zkopírovat Litecoin adresu" title="Zkopírovat">
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span class="sr-only" aria-live="polite"></span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <div class="social-section">
       <h2 class="text-2xl font-bold mb-6 title-gradient">Sociální sítě</h2>
       <div class="flex flex-wrap gap-4">
         
@@ -173,6 +252,47 @@
   <footer class="mt-auto text-xs text-slate-500 px-6 py-8 border-t border-slate-800 text-center">
     <p>© 2026 Ondra Hladík</p>
   </footer>
+
+  <script>
+    document.querySelectorAll('.payment-copy-button').forEach(function (button) {
+      const originalLabel = button.getAttribute('aria-label');
+      const icon = button.querySelector('i');
+      const feedback = button.querySelector('[aria-live]');
+
+      button.addEventListener('click', async function () {
+        button.classList.remove('is-copied', 'copy-error');
+        button.setAttribute('aria-label', originalLabel);
+        icon.classList.remove('bi-check2', 'bi-exclamation-circle');
+        icon.classList.add('bi-clipboard');
+
+        try {
+          const target = document.getElementById(button.dataset.copyTarget);
+          const value = target && target.textContent.trim();
+          if (!value) throw new Error(`Payment copy target is missing or empty: ${button.dataset.copyTarget}`);
+
+          await navigator.clipboard.writeText(value);
+          button.classList.add('is-copied');
+          button.setAttribute('aria-label', 'Zkopírováno');
+          icon.classList.replace('bi-clipboard', 'bi-check2');
+          feedback.textContent = 'Zkopírováno do schránky.';
+        } catch (error) {
+          console.error('Unable to copy payment details:', error);
+          button.classList.add('copy-error');
+          button.setAttribute('aria-label', 'Kopírování se nezdařilo');
+          icon.classList.replace('bi-clipboard', 'bi-exclamation-circle');
+          feedback.textContent = 'Kopírování se nezdařilo.';
+        }
+
+        window.setTimeout(function () {
+          button.classList.remove('is-copied', 'copy-error');
+          button.setAttribute('aria-label', originalLabel);
+          icon.classList.remove('bi-check2', 'bi-exclamation-circle');
+          icon.classList.add('bi-clipboard');
+          feedback.textContent = '';
+        }, 1800);
+      });
+    });
+  </script>
 
 </body>
 
